@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -46,11 +47,30 @@ html,body{margin:0;background:var(--canvas);color:var(--tx);font-family:'Prompt'
 .brand{flex:0 1 460px;min-width:240px}
 .brand-l{font-size:20px;font-weight:700;color:var(--pri);white-space:nowrap;line-height:1.25;letter-spacing:.2px}
 #projSel{width:100%;text-overflow:ellipsis;font-size:15px!important;font-weight:600!important;padding:5px 6px!important}
-.tab{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:0;background:transparent;color:#334155;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.tab{display:flex;align-items:center;gap:10px;padding:9px 12px;width:100%;text-align:left;border-radius:10px;border:0;background:transparent;color:#334155;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
 .tab:hover{background:#F1F5F9}.tab.on{background:var(--pri);color:#fff}
 .tab svg{width:16px;height:16px;flex:none}
-@media (max-width:1560px){.tab:not(.on) span{display:none}.tab{padding:7px 9px}}
-@media (max-width:1100px){#tabs{order:3;flex:1 0 100%!important;padding-bottom:6px}.tab:not(.on) span{display:inline}.tab{padding:6px 9px}.brand{flex:1 1 220px}}
+/* Sidebar */
+#app{display:flex;min-height:100vh;align-items:flex-start}
+#appmain{flex:1;min-width:0}
+#side{width:272px;flex:none;position:sticky;top:0;height:var(--vh,100vh);overflow-y:auto;overflow-x:hidden;background:#fff;border-right:1px solid var(--bd);display:flex;flex-direction:column;z-index:40;box-shadow:1px 0 3px rgba(15,23,42,.04)}
+#side .sidetop{padding:14px 12px 8px}
+#side .brand-l{white-space:normal;font-size:20px;line-height:1.2}
+#side .brand-s{font-size:13px;font-weight:500;color:var(--mut);margin-top:1px}
+#side #projSel{width:100%;margin-top:10px}
+#side #tabs{display:flex;flex-direction:column;gap:2px;padding:0 10px;flex:1 0 auto}
+#side .tab span{overflow:hidden;text-overflow:ellipsis}
+.navh{font-size:11px;letter-spacing:.06em;color:var(--mut);padding:12px 6px 4px;font-weight:600}
+#side .sidef{padding:10px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#side .sidef .btn{justify-content:flex-start;width:100%}
+#side .sidef .fz{display:flex;gap:6px}#side .sidef .fz .btn{justify-content:center}
+body.navc #side{width:68px}
+body.navc #side .brand-l,body.navc #side #projSel,body.navc #side #badge,body.navc .navh,body.navc #side .tab span,body.navc #side .lb,body.navc #side #vatTop{display:none}
+body.navc #side .tab{justify-content:center;padding:10px 0}
+body.navc #side .sidetop{padding:10px 8px}
+body.navc #side .sidef .btn{justify-content:center;padding-left:0;padding-right:0}
+body.navc #side .sidef .fz{flex-direction:column}
+@media (max-width:900px){#side{width:68px}#side .brand-l,#side #projSel,#side #badge,.navh,#side .tab span,#side .lb,#side #vatTop{display:none}#side .tab{justify-content:center;padding:10px 0}#side .sidef .btn{justify-content:center;padding-left:0;padding-right:0}}
 #topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--bd);box-shadow:0 1px 2px rgba(15,23,42,.04)}
 #projName{border:1px solid transparent;border-radius:6px;font:inherit;font-weight:600;font-size:14px;color:var(--pri);width:100%;padding:1px 4px;background:transparent;outline:none}
 #projName:hover{border-color:var(--bd)}#projName:focus{border-color:var(--in-bd);background:var(--in-bg)}
@@ -141,7 +161,8 @@ table.std .s1{min-width:330px;max-width:330px}
 @media print{
  @page{size:A4 landscape;margin:8mm}
  html,body{background:#fff;font-size:11px}
- .no-print,#topbar,#toasts,#modalRoot{display:none!important}
+ .no-print,#topbar,#side,#toasts,#modalRoot{display:none!important}
+ #app{display:block}
  .print-only{display:block}
  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .overflow-auto{overflow:visible!important;max-height:none!important}
@@ -172,25 +193,29 @@ table.std .s1{min-width:330px;max-width:330px}
 </head>
 <body>
 <div id="app">
- <header id="topbar" class="no-print">
-  <div class="flex items-center gap-3 px-4" style="min-height:64px;flex-wrap:wrap">
-   <div class="brand">
-    <div class="brand-l">KCE Service · ระบบติดตามงาน</div><select id="projSel" class="fld" style="font-weight:600;color:var(--pri);padding:3px 6px;margin-top:2px" aria-label="เลือกโครงการ"></select>
-    <div id="badge" class="mt-0.5"></div>
+<aside id="side" class="no-print" aria-label="เมนูหลัก">
+  <div class="sidetop">
+   <div class="flex items-start justify-between gap-2">
+    <div class="brand-l">KCE Service<div class="brand-s">ระบบติดตามงาน</div></div>
+    <button class="btn ghost sm" id="navTog" title="ย่อ / ขยายเมนู" aria-label="ย่อหรือขยายเมนู"><i data-lucide="panel-left"></i></button>
    </div>
-   <nav id="tabs" class="flex gap-1 overflow-x-auto flex-1" style="min-width:0" aria-label="แท็บหลัก"></nav>
-   <div class="flex items-center gap-2 shrink-0">
-    <div id="vatTop"></div>
-    <div class="flex items-center" role="group" aria-label="ขนาดตัวอักษร"><button class="btn" id="fzDn" title="ลดขนาดตัวอักษร" style="padding:4px 8px;font-weight:600">A−</button><button class="btn" id="fzUp" title="เพิ่มขนาดตัวอักษร" style="padding:4px 8px;font-weight:700;font-size:1.1em">A+</button></div>
-    <button class="btn" data-act="io" title="Import / Export CSV (Excel)"><i data-lucide="file-spreadsheet"></i><span class="hidden 2xl:inline">Import/Export</span></button>
-    <button class="btn" data-act="line" title="คัดลอกสรุปส่ง LINE"><i data-lucide="send"></i><span class="hidden 2xl:inline">สรุป LINE</span></button>
-    <button class="btn" data-act="print" title="พิมพ์ / Export PDF (A4)"><i data-lucide="printer"></i><span class="hidden 2xl:inline">พิมพ์ PDF</span></button>
-    <button class="btn danger" data-act="reset" title="รีเซ็ตค่าเริ่มต้น"><i data-lucide="rotate-ccw"></i><span class="hidden 2xl:inline">รีเซ็ต</span></button>
-   </div>
+   <select id="projSel" class="fld" style="font-weight:600;color:var(--pri);padding:5px 6px" aria-label="เลือกโครงการ"></select>
+   <div id="badge" class="mt-1"></div>
   </div>
- </header>
+  <nav id="tabs" aria-label="เมนูหลัก"></nav>
+  <div class="sidef">
+   <div id="vatTop"></div>
+   <div class="fz" role="group" aria-label="ขนาดตัวอักษร"><button class="btn" id="fzDn" title="ลดขนาดตัวอักษร" style="padding:4px 8px;font-weight:600;flex:1">A−</button><button class="btn" id="fzUp" title="เพิ่มขนาดตัวอักษร" style="padding:4px 8px;font-weight:700;font-size:1.1em;flex:1">A+</button></div>
+   <button class="btn" data-act="io" title="Import / Export CSV (Excel)"><i data-lucide="file-spreadsheet"></i><span class="lb">Import / Export</span></button>
+   <button class="btn" data-act="line" title="คัดลอกสรุปส่ง LINE"><i data-lucide="send"></i><span class="lb">สรุป LINE</span></button>
+   <button class="btn" data-act="print" title="พิมพ์ / Export PDF (A4)"><i data-lucide="printer"></i><span class="lb">พิมพ์ PDF</span></button>
+   <button class="btn danger" data-act="reset" title="รีเซ็ตค่าเริ่มต้น"><i data-lucide="rotate-ccw"></i><span class="lb">รีเซ็ต</span></button>
+  </div>
+ </aside>
+ <div id="appmain">
  <div class="print-only" id="printTitle" style="padding:0 0 6px"></div>
  <main id="main" class="p-4" style="max-width:1920px;margin:0 auto"></main>
+ </div>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <div id="modalRoot"></div>
@@ -223,6 +248,7 @@ function defaultState(){
   id:'PRJ-001',name:'โครงการก่อสร้างสถานีบริการน้ำมัน (ตัวอย่าง)',
   meta:{client:'ผู้ว่าจ้าง (ระบุ)',owner:'',assignedBy:'',assignedDate:'2026-12-10',status:'กำลังดำเนินการ',priority:'สูง',location:'',type:'ก่อสร้างสถานีบริการน้ำมันใหม่',note:''},
   /* หมายเหตุ: คีย์ gfa=พื้นที่โครงการ(ตร.ม.), rooms=จำนวนตู้จ่าย(ตู้), floors=จำนวนถังเก็บน้ำมัน(ถัง), law=ประเภทใบอนุญาต */
+  price:0, /* ราคาโครงการ/มูลค่าสัญญา (บาท ไม่รวม VAT) กรอกเอง */
   law:'ธพ.น.2 (ประกอบกิจการน้ำมัน)',floors:4,rooms:6,gfa:1900,
   startDate:'2026-12-10',cutoff:'2026-12-19',
   advance:15,retention:5,vat:7,op:0,prelimAmt:0,voAmt:0,
@@ -618,7 +644,7 @@ function updateTop(){
  $('#badge').innerHTML=g?`<span class="vb">รับผิดชอบ ${PF.projects.filter(p=>p.meta.status!=='ปิดงาน').length} โครงการ (ทั้งหมด ${PF.projects.length})</span>`
   :`<span class="vb" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block" title="สรุปจาก CPM ล่าสุด">${esc(parts)}${parts?' | ':''}${D.netEnd} วัน + Buffer ${D.bufDays} วัน</span>`;
  const tb=([k,ic,l])=>`<button class="tab ${PF.tab===k?'on':''}" data-act="tab" data-v="${k}" title="${l}"><i data-lucide="${ic}"></i><span>${l}</span></button>`;
- $('#tabs').innerHTML=TABS_G.map(tb).join('')+'<span style="width:1px;background:var(--bd);margin:6px 6px;flex:none"></span>'+TABS_P.map(tb).join('');
+ $('#tabs').innerHTML='<div class="navh">ภาพรวมทุกโครงการ</div>'+TABS_G.map(tb).join('')+'<div class="navh">โครงการที่เลือก</div>'+TABS_P.map(tb).join('');
  $('#vatTop').innerHTML=g?'':vatToggle();
  $('#printTitle').innerHTML=`<b style="font-size:15px;color:#1E3A5F">KCE Service${g?'':' — '+esc(S.name)}</b> — ${esc(TABS.find(t=>t[0]===PF.tab)[2])}${g?'':` | ข้อมูล ณ ${fmtDate(new Date(parseISO(S.cutoff)))} | VAT: ${vatTxt()}`}`;
 }
@@ -688,6 +714,7 @@ function renderDashboard(){
  <div class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
   <div class="card card-b"><div class="lbl">งบประมาณรวม (Excl. VAT)</div><div class="kpi-v num mt-1">${fmt(BOQ)} <span class="text-sm font-normal text-slate-500">บาท</span></div>
    <div class="lbl mt-2">งานหลัก ${f1(cons/1e6)} ลบ. + ใบอนุญาต/ทดสอบ/ส่งมอบ ${f1(os/1e6)} ลบ.</div>
+   ${S.price>0?`<div class="mt-2 text-sm num"><b>${fmt(S.price)}</b> <span class="lbl">บาท ราคาโครงการ | ส่วนต่าง ${fmt(S.price-BOQ)} (${f1((S.price-BOQ)/S.price*100,1)}%)</span></div>`:`<div class="mt-2 lbl">ยังไม่ระบุราคาโครงการ — กรอกที่ช่อง "ราคาโครงการ" ด้านล่าง</div>`}
    <div class="bar mt-3"><i style="width:${BOQ?cons/BOQ*100:0}%;background:var(--pri)"></i></div></div>
   <div class="card card-b"><div class="lbl">ต้นทุนต่อหน่วย</div><div class="kpi-v num mt-1">${fmt(cpsqm)} <span class="text-sm font-normal text-slate-500">บาท/ตร.ม.</span></div>
    <div class="lbl mt-2">${f1(cons/1e6)} ลบ. ÷ พื้นที่โครงการ ${fmt(S.gfa)} ตร.ม.</div>
@@ -709,6 +736,7 @@ function renderDashboard(){
  <div class="grid gap-4 grid-cols-1 xl:grid-cols-12 mt-4">
   <div class="card xl:col-span-5"><div class="card-h"><span class="card-t">เงื่อนไขสัญญาและข้อมูลโครงการ</span><span class="lbl">ช่องสีฟ้าแก้ไขได้</span></div>
    <div class="card-b grid grid-cols-2 gap-3">
+    <div class="col-span-2">${infoField('ราคาโครงการ / มูลค่าสัญญา (ไม่รวม VAT)','price',S.price||0,'บาท')}<div class="lbl mt-1 num">${S.price>0?`รวม VAT ${S.vat}% = <b style="color:var(--tx)">${fmt(S.price*(1+S.vat/100))}</b> บาท | งบ BOQ ${fmt(D.BOQ)} | ส่วนต่าง ${fmt(S.price-D.BOQ)} บาท`:'กรอกราคาที่ตกลงกับลูกค้า ระบบจะเทียบกับงบ BOQ ให้'}</div></div>
     ${infoField('Advance','advance',S.advance,'%')}${infoField('Retention (PKG-1…5)','retention',S.retention,'%')}
     ${infoField('VAT','vat',S.vat,'%')}${infoField('พื้นที่โครงการ','gfa',S.gfa,'ตร.ม.')}
     ${infoField('จำนวนตู้จ่ายน้ำมัน','rooms',S.rooms,'ตู้')}${infoField('จำนวนถังเก็บน้ำมัน','floors',S.floors,'ถัง')}
@@ -997,7 +1025,7 @@ function projSummary(p){
  return withProject(p,()=>{
   const rows=S.tasks.map((t,i)=>({t,c:D.cpm.rows[i]}));
   const diff=D.evPct-D.planCut;
-  return{BOQ:D.BOQ,ev:D.ev,evPct:D.evPct,planCut:D.planCut,diff,
+  return{BOQ:D.BOQ,price:+S.price||0,ev:D.ev,evPct:D.evPct,planCut:D.planCut,diff,
    health:diff>0.5?['เร็วกว่าแผน','g']:diff<-0.5?['ล่าช้า','r']:['ตามแผน','b'],
    T:D.T,start:dateOf(1),end:D.endDate,crit:D.critCount,n:rows.length,
    done:rows.filter(x=>x.t.pct>=100).length,overdue:rows.filter(x=>x.c.EF<D.cutDay&&x.t.pct<100).length,paid:payTotals().paidIncl,cut:new Date(parseISO(S.cutoff))};
@@ -1024,7 +1052,7 @@ function syncPanel(){
 function renderPortfolio(){
  const sums=PF.projects.map(p=>({p,s:projSummary(p)}));
  const act=sums.filter(x=>x.p.meta.status!=='ปิดงาน');
- const tBOQ=act.reduce((a,x)=>a+x.s.BOQ,0),tEV=act.reduce((a,x)=>a+x.s.ev,0);
+ const tPrice=act.reduce((a,x)=>a+x.s.price,0),noPrice=act.filter(x=>!(x.s.price>0)).length,tBOQ=act.reduce((a,x)=>a+x.s.BOQ,0),tEV=act.reduce((a,x)=>a+x.s.ev,0);
  const late=act.filter(x=>x.s.health[0]==='ล่าช้า').length,over=act.reduce((a,x)=>a+x.s.overdue,0);
  AFTER.push(()=>mkChart('chPf',{type:'bar',data:{labels:sums.map(x=>x.p.name.length>26?x.p.name.slice(0,26)+'…':x.p.name),datasets:[
   {label:'% Plan',data:sums.map(x=>+x.s.planCut.toFixed(2)),backgroundColor:'rgba(37,99,235,.55)',borderRadius:4},
@@ -1039,6 +1067,7 @@ function renderPortfolio(){
   <td style="min-width:130px"><div class="num" style="font-weight:600;color:var(--act)">${f1(s.evPct,1)}%</div><div class="bar"><i style="width:${s.evPct}%"></i></div></td>
   <td class="c"><span class="pill ${s.health[1]}">${s.health[0]}</span></td>
   <td class="c num">${s.done}/${s.n}${s.overdue?` <span class="pill r">เกินกำหนด ${s.overdue}</span>`:''}</td>
+  <td class="n">${s.price>0?`<b>${fmt(s.price)}</b>`:'<span class="lbl">ยังไม่ระบุ</span>'}</td>
   <td class="n">${fmt(s.BOQ)}</td>
   <td class="c no-print" style="white-space:nowrap"><button class="btn sm pri" data-act="open-proj" data-id="${esc(p.id)}">เปิด</button> <button class="btn sm" data-act="edit-meta" data-id="${esc(p.id)}" title="แก้ไขข้อมูล/ผู้รับผิดชอบ"><i data-lucide="pencil"></i></button></td></tr>`).join('');
  const kc=(l,v,sub,c)=>`<div class="card card-b"><div class="lbl">${l}</div><div class="kpi-v num" style="color:${c||'var(--pri)'}">${v}</div><div class="lbl mt-1">${sub}</div></div>`;
@@ -1047,11 +1076,11 @@ function renderPortfolio(){
   <button class="btn no-print" data-act="cutoff-today"><i data-lucide="calendar-days"></i>ตั้ง Cut-off ทุกโครงการ = วันนี้</button><button class="btn pri no-print" data-act="new-proj"><i data-lucide="plus"></i>โครงการใหม่</button></div>
  <div class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4 mb-4">
   ${kc('โครงการที่กำลังรับผิดชอบ',`${act.length} <span class="text-sm font-normal text-slate-500">/ ${PF.projects.length} โครงการ</span>`,'ไม่นับโครงการที่ปิดงานแล้ว')}
-  ${kc('มูลค่างานรวม (Excl. VAT)',fmt(tBOQ),'บาท')}
+  ${kc('ราคาโครงการรวม (Excl. VAT)',fmt(tPrice),`บาท | งบ BOQ รวม ${fmt(tBOQ)}${noPrice?` | ยังไม่ระบุราคา ${noPrice} โครงการ`:''}`)}
   ${kc('ความก้าวหน้ารวมถ่วงน้ำหนักมูลค่า',f1(tBOQ>0?tEV/tBOQ*100:0,2)+'%','Earned Value '+fmt(tEV)+' บาท','var(--act)')}
   ${kc('ต้องติดตาม',`${late} <span class="text-sm font-normal text-slate-500">โครงการล่าช้า</span>`,`งานเกินกำหนด ${over} งาน (ดูที่แท็บติดตามงาน)`,late||over?'var(--crit)':'var(--act)')}
  </div>
- <div class="card overflow-hidden mb-4"><div class="overflow-auto"><table class="t"><thead><tr><th>โครงการ</th><th>ลูกค้า / ผู้ว่าจ้าง</th><th>ผู้รับผิดชอบ</th><th>สถานะ</th><th>ความสำคัญ</th><th>ระยะเวลา (CPM)</th><th>% Plan</th><th>% Actual</th><th>สุขภาพ</th><th>งานเสร็จ</th><th>งบประมาณ (บาท)</th><th class="no-print"></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+ <div class="card overflow-hidden mb-4"><div class="overflow-auto"><table class="t"><thead><tr><th>โครงการ</th><th>ลูกค้า / ผู้ว่าจ้าง</th><th>ผู้รับผิดชอบ</th><th>สถานะ</th><th>ความสำคัญ</th><th>ระยะเวลา (CPM)</th><th>% Plan</th><th>% Actual</th><th>สุขภาพ</th><th>งานเสร็จ</th><th>ราคาโครงการ (บาท)</th><th>งบ BOQ (บาท)</th><th class="no-print"></th></tr></thead><tbody>${rows}</tbody></table></div></div>
  <div class="grid gap-4 grid-cols-1 xl:grid-cols-12"><div class="card xl:col-span-5"><div class="card-h"><span class="card-t">Plan vs Actual รายโครงการ</span></div><div class="card-b"><div style="position:relative;height:260px"><canvas id="chPf"></canvas></div></div></div>
  <div class="xl:col-span-7">${syncPanel()}</div></div>`;
 }
@@ -1801,6 +1830,7 @@ function metaModal(id){
   ${fld('ลูกค้า / ผู้ว่าจ้าง',`<input class="fld" name="client" list="dbcust" value="${esc(m.client)}"><datalist id="dbcust">${(PF.db?PF.db.customers:[]).map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>`)}${fld('ประเภทงาน',`<input class="fld" name="type" list="ptypes" value="${esc(m.type)}" placeholder="เลือก หรือพิมพ์เอง"><datalist id="ptypes"><option value="ก่อสร้างสถานีบริการน้ำมันใหม่"><option value="ปรับปรุงสถานีบริการน้ำมัน"><option value="ซ่อมบำรุงตู้จ่ายน้ำมัน"><option value="งานที่เก็บรักษาน้ำมัน (ถัง)"><option value="งานระบบท่อจ่ายน้ำมัน"><option value="งานระบบไฟฟ้า/ควบคุมสถานี"><option value="อื่น ๆ"></datalist>`)}
   ${fld('ผู้รับผิดชอบหลัก (KCE Service)',`<input class="fld" name="owner" value="${esc(m.owner)}">`)}${fld('มอบหมายโดย',`<input class="fld" name="assignedBy" value="${esc(m.assignedBy)}">`)}
   ${fld('วันที่ได้รับมอบหมาย',`<input class="fld" type="date" name="assignedDate" value="${esc(m.assignedDate)}">`)}${fld('สถานที่ / สาขา',`<input class="fld" name="location" value="${esc(m.location)}">`)}
+  <div class="col-span-2">${fld('ราคาโครงการ / มูลค่าสัญญา (บาท ไม่รวม VAT)',`<input class="fld" name="price" type="number" step="any" min="0" value="${esc(p?p.price||'':'')}" placeholder="เช่น 55000000">`)}</div>
   ${fld('สถานะโครงการ',sel('status',PSTAT,m.status))}${fld('ความสำคัญ',sel('priority',PRIO,m.priority))}
   ${isNew?fld('วันเริ่มโครงการ',`<input class="fld" type="date" name="startDate" value="${esc(todayISO())}">`)+fld('เริ่มจาก',`<select class="fld" name="tpl"><option value="blank">โครงการว่าง (1 กิจกรรม)</option><option value="copy">คัดลอกโครงสร้าง WBS จากโครงการที่เปิดอยู่</option></select>`):''}
   <div class="col-span-2">${fld('หมายเหตุ',`<textarea class="fld" name="note" rows="2">${esc(m.note)}</textarea>`)}</div></div>`,
@@ -1809,14 +1839,14 @@ function metaModal(id){
 function readMeta(){return{client:fv('client').trim(),owner:fv('owner').trim(),assignedBy:fv('assignedBy').trim(),assignedDate:fv('assignedDate')||todayISO(),status:fv('status'),priority:fv('priority'),location:fv('location').trim(),type:fv('type').trim(),note:fv('note').trim()};}
 function saveMeta(id){
  const name=fv('name').trim();if(!name)return toast('กรุณาระบุชื่อโครงการ','error');
- if(id){const p=PF.projects.find(x=>x.id===id);p.name=name;p.meta=readMeta();closeModal();derive();save();renderAll();toast('บันทึกข้อมูลโครงการแล้ว','success');return;}
+ if(id){const p=PF.projects.find(x=>x.id===id);p.name=name;p.meta=readMeta();p.price=Math.max(0,num(fv('price')));closeModal();derive();save();renderAll();toast('บันทึกข้อมูลโครงการแล้ว','success');return;}
  const start=fv('startDate')||todayISO();let p;
  if(fv('tpl')==='copy'){p=JSON.parse(JSON.stringify(S));p.tasks.forEach(t=>{t.pct=0;});p.payments=[];p.cash={};p.baseline=null;p.actualOv={};}
  else{
   p=defaultState();p.tasks=[{id:'P1',name:'กิจกรรมแรก (แก้ไขชื่อ/งบ/จำนวนวัน)',pred:'-',dur:10,budget:0,pct:0,pkg:'PKG-1',buffer:false,owner:''}];
   p.payments=[];p.longLead=[];p.floors=0;p.rooms=0;p.gfa=0;p.law='';p.pkgs=p.pkgs.map((k,i)=>({id:k.id,name:'แพ็กเกจ '+(i+1),inst:0,ret:i===5?0:5}));
  }
- p.id=uid();p.name=name;p.meta=readMeta();p.startDate=start;p.cutoff=todayISO()<start?start:todayISO();
+ p.id=uid();p.name=name;p.meta=readMeta();p.price=Math.max(0,num(fv('price')));p.startDate=start;p.cutoff=todayISO()<start?start:todayISO();
  PF.projects.push(p);switchProject(p.id);PF.tab='dash';closeModal();recalc();toast('สร้างโครงการแล้ว','success');
 }
 function deleteProject(id){
@@ -1980,7 +2010,7 @@ function lineText(){
 🗓️ เริ่ม ${fmtDate(dateOf(1))} → เปิดให้บริการ ${fmtDate(D.endDate)}
 🔴 งานวิกฤต (Critical Path): ${D.critCount} จาก ${S.tasks.length} กิจกรรม
 📈 % Baseline ${f1(D.baseCut,2)}% | Plan ${f1(D.planCut,2)}% | Actual ${f1(D.evPct,2)}% (${st} ${f1(Math.abs(diff),2)}%)
-💰 Earned Value: ${fmt(D.ev)} บาท จากงบ ${fmt(D.BOQ)} บาท (Excl. VAT)
+${S.price>0?`🏷️ ราคาโครงการ: ${fmt(S.price)} บาท (Excl. VAT) | ส่วนต่างจากงบ ${fmt(S.price-D.BOQ)} บาท\n`:''}💰 Earned Value: ${fmt(D.ev)} บาท จากงบ ${fmt(D.BOQ)} บาท (Excl. VAT)
 💵 เบิกจ่ายสะสม (${vatTxt()}): ${fmt(paid)} บาท | คงเหลือ ${fmt(payable-paid)} บาท
 🔒 Retention Held (ไม่รวม VAT): ${fmt(T.retHeld)} บาท`;
 }
@@ -2048,7 +2078,7 @@ document.addEventListener('change',e=>{
  if(f==='pkgName'){const p=S.pkgs.find(x=>x.id===id);if(p){p.name=v.trim()||p.name;save();renderTab();}return;}
  if(f.startsWith('info:')){
   const k=f.slice(5);
-  if(['advance','retention','vat','gfa','rooms','floors','op'].includes(k)){
+  if(['advance','retention','vat','gfa','rooms','floors','op','price'].includes(k)){
    let n=Math.max(0,num(v));if(k==='rooms'||k==='floors')n=Math.round(n);S[k]=n;
    if(k==='retention')S.pkgs.forEach(p=>{if(p.id!=='PKG-6')p.ret=n;});
   }else if(k==='startDate'||k==='cutoff'){
@@ -2084,7 +2114,12 @@ document.addEventListener('mousedown',e=>{
  try{const v=parseInt(localStorage.getItem(K));if(v>=0&&v<L.length)i=v}catch(e){}
  const ap=()=>{document.body.style.zoom=L[i];try{localStorage.setItem(K,i)}catch(e){}
   const d=document.getElementById('fzDn'),u=document.getElementById('fzUp');if(d)d.disabled=i===0;if(u)u.disabled=i===L.length-1;
-  window.dispatchEvent(new Event('resize'))};
+  window.dispatchEvent(new Event('resize'));vh()};
+ const vh=()=>document.documentElement.style.setProperty('--vh',(window.innerHeight/L[i])+'px');
+ window.addEventListener('resize',vh);
+ let nc=false;try{nc=localStorage.getItem('kce_nav')==='1'}catch(e){}
+ document.body.classList.toggle('navc',nc);
+ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#navTog')))return;nc=!nc;document.body.classList.toggle('navc',nc);try{localStorage.setItem('kce_nav',nc?'1':'0')}catch(x){}});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#fzDn,#fzUp');if(!b)return;
   i=clamp(i+(b.id==='fzUp'?1:-1),0,L.length-1);ap()});
  ap()})();
@@ -2095,4 +2130,4 @@ renderAll();
 if(hasGS())cloudLoad(true);
 </script>
 </body>
-</html>
+</html> 
